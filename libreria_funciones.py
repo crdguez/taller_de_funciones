@@ -23,6 +23,9 @@ def carac(exp,tipo) :
 #     plot_implicit(Eq(y,exp), (x, -10, 10), (y, -10, 10))._backend.fig
     p=plot_implicit(Eq(y,exp), (x, -10, 10), (y, -10, 10))
     fg, ax = p._backend.fig, p._backend.ax
+    # En versiones recientes de matplotlib, ax puede ser un solo objeto Axes
+    if not isinstance(ax, (list, tuple)):
+        ax = [ax]
     ax[0].set_title("$y="+latex(nsimplify(exp))+"$  \n ")
     ax[0].set_aspect('equal')
     plt.grid(True)
@@ -105,6 +108,8 @@ def tabla_valores(eq, tipo, num, max):
 
     p = plot_implicit(Eq(y,eq), (x, -10, 10), (y, -10, 10),line_color='yellow')
     fg, ax = p._backend.fig, p._backend.ax
+    if not isinstance(ax, (list, tuple)):
+        ax = [ax]
     ax[0].set_title("$y="+latex(nsimplify(eq))+"$  \n ")
     ax[0].set_aspect('equal')
     plt.grid(True)
@@ -137,6 +142,8 @@ def cortes(eq) :
     # devuelve los puntos de corte
     p=plot_implicit(Eq(y,eq), (x, -10, 10), (y, -10, 10))
     fg, ax = p._backend.fig, p._backend.ax
+    if not isinstance(ax, (list, tuple)):
+        ax = [ax]
     ax[0].set_title("$y="+latex(eq)+"$   \n ")
     ax[0].set_aspect('equal')
     # corte_x = [] if len(list(solveset(eq, domain=S.Reals))) == 0 else list(solveset(eq, domain=S.Reals))

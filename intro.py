@@ -8,7 +8,7 @@ def app() :
     # image = Image.open('img/parabolas_red.jpg')
     # st.image(image, caption='Photo by Ricardo Gomez Angel', use_column_width=True)
     image = Image.open('img/parabolas2_red.jpg')
-    st.image(image, caption='foto de Johannes Groll (https://unsplash.com/photos/mrIaqKh9050)', use_column_width=False)
+    st.image(image, caption='foto de Johannes Groll (https://unsplash.com/photos/mrIaqKh9050)', width='content')
 
     # Photo by Johannes Groll on Unsplash
     st.write('EL siguiente material es un conjunto de \
