@@ -1,4 +1,4 @@
 matplotlib
 sympy
-antlr4-python3-runtime==4.1111111111111111111111.1
+antlr4-python3-runtime==4.11.1
 streamlit
